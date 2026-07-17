@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SubePE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#001034;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+.screen{
+    width:100%;
+    max-width:430px;
+    min-height:100vh;
+}
+
+.login-screen{
+
+    background:
+    linear-gradient(
+    180deg,
+    #04184f 0%,
+    #001034 100%
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+}
+
+.login-box{
+    width:100%;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.logo-circle{
+
+    width:100px;
+    height:100px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    background:#0fd3c6;
+}
+
+.logo-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.logo h1{
+    color:white;
+    margin-top:20px;
+    font-size:42px;
+}
+
+.logo p{
+    color:#a6b3d4;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+input{
+
+    width:100%;
+    padding:16px;
+
+    border:none;
+
+    border-radius:15px;
+
+    font-size:15px;
+}
+
+.login-btn{
+
+    width:100%;
+    padding:16px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#0fd3c6;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+/* =========================
+   APP
+========================= */
+
+.app-screen{
+
+    display:none;
+
+    background:
+    linear-gradient(
+    180deg,
+    #001034 0%,
+    #001034 100%
+    );
+
+    color:white;
+
+    padding-bottom:90px;
+}
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px;
+}
+
+.main-logo{
+    height:50px;      /* Ajusta según tu logo */
+    width:auto;
+    object-fit:contain;
+}
+
+.brand-logo img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.brand h2{
+    font-size:28px;
+}
+
+.notification{
+
+    width:30px;
+    height:30px;
+}
+
+.notification img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+}
+
+.wallet{
+
+    margin:0 20px 20px;
+
+    background:#06215e;
+
+    border-radius:25px;
+
+    padding:25px;
+}
+
+.wallet p{
+    color:#d0dbf8;
+}
+
+.wallet h1{
+
+    font-size:42px;
+
+    margin:10px 0;
+}
+
+.recargar{
+
+    border:none;
+
+    background:#0fd3c6;
+
+    color:white;
+
+    padding:12px 24px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-weight:600;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+    padding:0 20px;
+}
+
+.card{
+
+    background:white;
+
+    color:#111;
+
+    border-radius:25px;
+
+    padding:20px;
+
+    min-height:190px;
+}
+
+.card-icon{
+
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-bottom:15px;
+}
+
+.card-icon img{
+
+    width:80px;
+    height:80px;
+
+    object-fit:contain;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+
+    color:#666;
+
+    font-size:14px;
+}
+
+/* =========================
+   PROMO
+========================= */
+
+.promo{
+
+    margin:20px;
+
+    background:#0a2f63;
+
+    border-radius:20px;
+
+    padding:20px;
+}
+
+.promo h3{
+    margin-bottom:10px;
+}
+
+/* =========================
+   MENU INFERIOR
+========================= */
+
+.bottom-nav{
+
+    position:fixed;
+
+    bottom:0;
+
+    width:100%;
+    max-width:430px;
+
+    background:#001034;
+
+    border-top:1px solid rgba(255,255,255,.1);
+
+    display:flex;
+    justify-content:space-around;
+
+    padding:12px 0;
+}
+
+.nav-item{
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:5px;
+
+    font-size:11px;
+
+    cursor:pointer;
+}
+
+.nav-item img{
+
+    width:24px;
+    height:24px;
+
+    object-fit:contain;
+}
+
+.nav-pagar{
+
+    width:70px;
+    height:70px;
+
+    margin-top:-25px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding-left:16.5px;
+}
+
+.nav-pagar img{
+
+    width:70px;
+    height:70px;
+
+    object-fit:contain;
+}
+
+.active-nav{
+    color:#0fd3c6;
+}
+
+@media(max-width:430px){
+
+    .screen{
+        max-width:100%;
+    }
+
+    .bottom-nav{
+        max-width:100%;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+
+<div class="screen login-screen" id="login">
+
+    <div class="login-box">
+
+        <div class="logo">
+
+            <div class="logo-circle">
+                <img src="img/login_SubePE.png" alt="Logo">
+            </div>
+
+            <h1>SubePE</h1>
+
+            <p>Movilidad Inteligente</p>
+
+        </div>
+
+        <div class="input-group">
+            <input type="text" placeholder="Número celular">
+        </div>
+
+        <div class="input-group">
+            <input type="password" placeholder="Contraseña">
+        </div>
+
+        <button class="login-btn" onclick="ingresar()">
+            Ingresar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- APP -->
+
+<div class="screen app-screen" id="app">
+
+    <div class="topbar">
+
+        <div class="brand">
+
+    <img src="img/main_logo.png" alt="SubePE" class="main-logo">
+
+</div>
+
+        <div class="notification">
+            <img src="img/campana.png" alt="">
+        </div>
+
+    </div>
+
+    <div class="wallet">
+
+        <p>Saldo disponible</p>
+
+        <h1>S/ 25.00</h1>
+
+        <button class="recargar">
+            + Recargar
+        </button>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <div class="card-icon green">
+                <img src="img/pagar.png" alt="">
+            </div>
+
+            <h3>Pagar viaje</h3>
+
+            <p>Paga tu pasaje mediante código QR.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon purple">
+                <img src="img/rutas.png" alt="">
+            </div>
+
+            <h3>Buscar rutas</h3>
+
+            <p>Encuentra las mejores rutas disponibles.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon blue">
+                <img src="img/recargar.png" alt="">
+            </div>
+
+            <h3>Recargar saldo</h3>
+
+            <p>Recarga de manera rápida y segura.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon aqua">
+                <img src="img/beneficios.png" alt="">
+            </div>
+
+            <h3>Beneficios</h3>
+
+            <p>Obtén descuentos y promociones.</p>
+
+        </div>
+
+    </div>
+
+    <div class="promo">
+
+        <h3>¡Viaja más, gana más!</h3>
+
+        <p>
+            Acumula puntos por cada viaje y obtén beneficios exclusivos.
+        </p>
+
+    </div>
+
+    <nav class="bottom-nav">
+
+        <button class="nav-item active-nav">
+            <img src="img/boton_home.png" alt="">
+            <span>Inicio</span>
+        </button>
+
+        <button class="nav-item">
+            <img src="img/boton_rutas.png" alt="">
+            <span>Rutas</span>
+        </button>
+
+        <button class="nav-item nav-pagar">
+    <img src="img/boton_pagar.png" alt="">
+</button>
+
+        <button class="nav-item">
+            <img src="img/boton_beneficios.png" alt="">
+            <span>Beneficios</span>
+        </button>
+
+        <button class="nav-item">
+            <img src="img/boton_perfil.png" alt="">
+            <span>Perfil</span>
+        </button>
+
+    </nav>
+
+</div>
+
+<script>
+
+function ingresar(){
+
+    document.getElementById("login").style.display="none";
+    document.getElementById("app").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
